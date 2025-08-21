@@ -1,0 +1,9 @@
+﻿{
+  "compilerOptions": {
+    "outDir": "../js",
+    "rootDir": "",
+    "target": "es6",
+    "module": "es6",
+    "strict": true
+  }
+}

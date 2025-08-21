@@ -1,0 +1,89 @@
+﻿
+ @model IEnumerable<DataAccess.Models.Post> 
+
+ @{ 
+    ViewData["Title"] = "List"; 
+ } 
+
+
+
+<div class="container mt-4">
+    <h1 class="display-4 mb-4">Blog</h1>
+
+    <a class="btn btn-primary mb-4" asp-action="Create">New Post</a>
+
+    <div class="row g-4">
+        @foreach (var post in Model)
+        {
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            @post.Title
+                            @if (post.IsPublished)
+                            {
+                                <span class="badge bg-success ms-2">Published</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary ms-2">Draft</span>
+                            }
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            @post.Content.Substring(0, Math.Min(post.Content.Length, 120))...
+                        </p>
+
+                        <a class="btn btn-info btn-sm" asp-action="Show" asp-route-id="@post.Id">Show Blog</a>
+                        <button class="btn btn-info btn-sm btn-details" data-id="@post.Id">Show Details</button>
+                    </div>
+
+                    <div class="card-footer bg-white border-0">
+                        <a class="btn btn-outline-primary btn-sm" asp-action="Details" asp-route-id="@post.Id">
+                            Wanna Change? →
+                        </a>
+                    </div>
+
+                    <div id="post-details-@post.Id" class="p-3"></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/post-details.js"></script>
+}
+
+
+
+@* <div class="container mt-4"> *@
+@*     <h1 class="display-4">Blog posts</h1> *@
+
+@*     <br /> *@
+@*     <a class="btn btn-primary " asp-action="Create">New Post</a> *@
+@*     <br /> *@
+@*     <br /> *@
+@*     <div class="row"> *@
+        
+@*         @foreach (var post in Model) *@
+@*         { *@
+@*             <hr /> *@
+@*             <div class="col-md-6 mb-4"> *@
+@*                 <div class="card h-100"> *@
+@*                     <h5 class="card-title">@post.Title</h5> *@
+@*                     <p class="card-text">@post.Content.Substring(0, Math.Min(post.Content.Length, 100))...</p> *@
+@*                     <a class="btn btn-outline-primary" asp-action="Details" asp-route-id="@post.Id">Continue</a> *@
+@*                     <button class="btn btn-info btn-details" data-id="@post.Id">Show Details</button> *@
+@*                     <div id="post-details-@post.Id" class="mt-2"></div> *@
+@*                 </div> *@
+@*             </div> *@
+
+@*         } *@
+@*     </div> *@
+@* </div> *@
+
+
+@* @section Scripts { *@
+@*     <script src="~/js/post-details.js"></script> *@
+@* } *@

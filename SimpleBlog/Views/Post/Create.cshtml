@@ -1,0 +1,48 @@
+﻿@model DataAccess.Models.Post
+
+@{
+    ViewData["Title"] = "Create Blog";
+}
+
+
+<div class="container mt-4">
+    <h1>Create new post</h1>
+    <form id="create-form" asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label> 
+            <input id="title-ts" asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label"></label>
+            <textarea id="content-ts" asp-for="Content" class="form-control" rows="5"></textarea>\
+            <span asp-validation-for="Content" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Author" class="form-label"></label>
+            <input id="author-ts" asp-for="Author" class="form-control" />
+            <span asp-validation-for="Author" class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsPublished" class="form-check-input" />
+            <label asp-for="IsPublished" class="form-check-label"></label>
+        </div>
+
+        <button type="submit" class="btn btn-success">registration</button>
+        <a asp-action="Index" class="btn btn-secondary">quit</a>
+    </form>
+</div>
+
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<script src="~/js/post-validation.js"></script>
